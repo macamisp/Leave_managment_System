@@ -48,7 +48,7 @@ namespace Leave_Management_System.Admin
                     return;
                 }
 
-                if (!int.TryParse(txtShortLeaves.Text, out int shortLeaves))
+                if (!int.TryParse(txtShortLeaves.   , out int shortLeaves))
                 {
                     MessageBox.Show("Short Leaves must be a valid number.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
@@ -288,9 +288,15 @@ namespace Leave_Management_System.Admin
                 MessageBox.Show("Employee Delete successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 LoadEmployees();
             }
-            else {
+            else
+            {
                 MessageBox.Show("Employee Not Deleted", "DB Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void tableEmployee_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

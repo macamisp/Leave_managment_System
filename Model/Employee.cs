@@ -8,7 +8,6 @@ namespace Leave_Management_System.Model
 {
     public class Employee
     {
-        // Properties
         public int EmployeeId { get; set; }
         public string Name { get; set; }
         public string Password { get; set; }

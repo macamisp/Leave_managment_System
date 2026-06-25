@@ -1,4 +1,4 @@
-﻿using Leave_Management_System.DB;
+using Leave_Management_System.DB;
 using Leave_Management_System.Model;
 using System;
 using System.Collections.Generic;
@@ -25,7 +25,7 @@ namespace Leave_Management_System.Service
                 string query = "INSERT INTO Employee ( Name, Password, AnnualLeaveBalance, CasualLeaveBalance, ShortLeaveBalance, RoasterStartTime, RoasterEndTime) " +
                                "VALUES (@Name, @Password, @AnnualLeaveBalance, @CasualLeaveBalance, @ShortLeaveBalance, @RoasterStartTime, @RoasterEndTime)";
 
-                using (SqlConnection connection = new SqlConnection("Data Source=SHARADA\\SQLEXPRESS01;Initial Catalog=leavemanagmenet;Integrated Security=True;Encrypt=False"))
+                using (SqlConnection connection = DBConnection.getInstance().getConnection())
                 {
 
                     using (SqlCommand command = new SqlCommand(query, connection))
@@ -59,7 +59,7 @@ namespace Leave_Management_System.Service
             try
             {
                 string query = "SELECT * FROM Employee WHERE EmployeeId = @EmployeeId";
-                using (SqlConnection connection = new SqlConnection("Data Source=SHARADA\\SQLEXPRESS01;Initial Catalog=leavemanagmenet;Integrated Security=True;Encrypt=False"))
+                using (SqlConnection connection = DBConnection.getInstance().getConnection())
                 {
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -99,7 +99,7 @@ namespace Leave_Management_System.Service
             try
             {
                 string query = "SELECT * FROM Employee";
-                using (SqlConnection connection = new SqlConnection("Data Source=SHARADA\\SQLEXPRESS01;Initial Catalog=leavemanagmenet;Integrated Security=True;Encrypt=False"))
+                using (SqlConnection connection = DBConnection.getInstance().getConnection())
                 {
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -142,7 +142,7 @@ namespace Leave_Management_System.Service
                                "CasualLeaveBalance = @CasualLeaveBalance, ShortLeaveBalance = @ShortLeaveBalance, " +
                                "RoasterStartTime = @RoasterStartTime, RoasterEndTime = @RoasterEndTime WHERE EmployeeId = @EmployeeId";
 
-                using (SqlConnection connection = new SqlConnection("Data Source=SHARADA\\SQLEXPRESS01;Initial Catalog=leavemanagmenet;Integrated Security=True;Encrypt=False"))
+                using (SqlConnection connection = DBConnection.getInstance().getConnection())
                 {
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -176,13 +176,19 @@ namespace Leave_Management_System.Service
             {
                 string query = "DELETE FROM Employee WHERE EmployeeId = @EmployeeId";
 
-                using (SqlConnection connection = new SqlConnection("Data Source=SHARADA\\SQLEXPRESS01;Initial Catalog=leavemanagmenet;Integrated Security=True;Encrypt=False"))
+                using (SqlConnection connection = DBConnection.getInstance().getConnection())
                 {
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@EmployeeId", employeeId);
 
                         connection.Open();
+                        // Delete leave records
+                        string leaveQuery = "DELETE FROM Leave WHERE EmployeeID=@EmployeeID";
+
+                        SqlCommand leaveCmd = new SqlCommand(leaveQuery, connection);
+                        leaveCmd.Parameters.AddWithValue("@EmployeeID", employeeId);
+                        leaveCmd.ExecuteNonQuery();
                         int result = command.ExecuteNonQuery();
                         connection.Close();
                         return result > 0;
@@ -203,7 +209,7 @@ namespace Leave_Management_System.Service
             {
                 string query = "UPDATE Employee SET AnnualLeaveBalance = @AnnualLeaveBalance, CasualLeaveBalance = @CasualLeaveBalance, ShortLeaveBalance = @ShortLeaveBalance WHERE EmployeeID = @EmployeeID";
 
-                using (SqlConnection connection = new SqlConnection("Data Source=SHARADA\\SQLEXPRESS01;Initial Catalog=leavemanagmenet;Integrated Security=True;Encrypt=False"))
+                using (SqlConnection connection = DBConnection.getInstance().getConnection())
                 {
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {

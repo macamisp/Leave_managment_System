@@ -32,7 +32,8 @@ namespace Leave_Management_System.Controller.Admin
 
         private void btnReloadOnAction_Click(object sender, EventArgs e)
         {
-
+            loadAllLeaves();
+            loadLeaveCountLbl();
         }
 
         private void btnAddEmployeeOnAction_Click(object sender, EventArgs e)

@@ -13,6 +13,7 @@ namespace Leave_Management_System
 
         private void btnLoginOnAction_Click(object sender, EventArgs e)
         {
+
             int empId = int.Parse(txtId.Text.Trim());
             string userPassword = txtPassword.Text.Trim();
 
@@ -24,12 +25,18 @@ namespace Leave_Management_System
                 {
                     EmployeeDash employeeDash = new EmployeeDash(employee);
                     employeeDash.Show();
+                    this.Hide();
                 }
             }
         }
         private void btnAdminLoginOnAction_Click(object sender, EventArgs e)
         {
             new AdminDash().Show();
+        }
+
+        private void txtPassword_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

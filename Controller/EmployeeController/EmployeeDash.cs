@@ -76,7 +76,7 @@ namespace Leave_Management_System.Controller.EmployeeController
                         MessageBox.Show("Not enough short leave balance.", "Insufficient Leave", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         return;
                     }
-                    employee.ShortLeaveBalance -= leaveDays; 
+                    employee.ShortLeaveBalance -= leaveDays;
                 }
                 Leave newLeave = new Leave
                 {
@@ -137,26 +137,39 @@ namespace Leave_Management_System.Controller.EmployeeController
             }
         }
 
-        private void loadLeaveCountLbl() {
+        private void loadLeaveCountLbl()
+        {
             List<Leave> leaves = LeaveService.getInstance().GetLeavesByEmployeeId(int.Parse(txtEmpId.Text.Trim()));
 
             int pendingLeaveCount = 0;
             int approvedLeaveCount = 0;
             int rejectLeaveCount = 0;
 
-            foreach (var leave in leaves) {
-                switch (leave.LeaveStatus) {
-                    case "Pending":pendingLeaveCount++; break;
-                    case "Approved":approvedLeaveCount++; break;
-                    case "Reject":rejectLeaveCount++; break;
+            foreach (var leave in leaves)
+            {
+                switch (leave.LeaveStatus)
+                {
+                    case "Pending": pendingLeaveCount++; break;
+                    case "Approved": approvedLeaveCount++; break;
+                    case "Reject": rejectLeaveCount++; break;
                 }
             }
-            lblApprovedLeaveCount.Text=approvedLeaveCount.ToString();
+            lblApprovedLeaveCount.Text = approvedLeaveCount.ToString();
             lblPendingLeaveCount.Text = pendingLeaveCount.ToString();
             lblRejectLeaveCount.Text = rejectLeaveCount.ToString();
 
         }
 
+        private void button1_Click(object sender, EventArgs e)
+        {
+            loadLabels(employee);
+            loadLeaveCountLbl();
+        }
 
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            this.Close();
+            new EmployeeLogin().Show();
+        }
     }
 }
